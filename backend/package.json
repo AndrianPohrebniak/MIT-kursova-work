@@ -10,7 +10,9 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "ts": "tsc --noEmit"
+    "ts": "tsc --noEmit",
+    "key:create": "tsx src/scripts/createKey.ts",
+    "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
