@@ -1,0 +1,34 @@
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import Database from 'better-sqlite3';
+
+export type Db = Database.Database;
+
+export function openDb(path: string): Db {
+  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
+
+  const db = new Database(path);
+  db.pragma('journal_mode = WAL');
+  db.pragma('foreign_keys = ON');
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS api_keys (
+      id         INTEGER PRIMARY KEY,
+      name       TEXT NOT NULL,
+      key_hash   TEXT NOT NULL UNIQUE,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS my_shows (
+      id         INTEGER PRIMARY KEY,
+      api_key_id INTEGER NOT NULL REFERENCES api_keys(id) ON DELETE CASCADE,
+      tvmaze_id  INTEGER NOT NULL,
+      title      TEXT NOT NULL,
+      status     TEXT NOT NULL DEFAULT 'planned'
+                 CHECK (status IN ('planned', 'watching', 'finished', 'dropped')),
+      rating     INTEGER CHECK (rating BETWEEN 1 AND 10),
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE (api_key_id, tvmaze_id)
+    );
+  `);
+  return db;
+}
