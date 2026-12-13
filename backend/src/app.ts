@@ -1,6 +1,6 @@
 import express from 'express';
 import { ERRORS } from './constants/error.js';
-import type { Db } from './db.js';
+import type { Db } from './lib/db.js';
 import { requireApiKey } from './middleware/apiKey.js';
 import { cors } from './middleware/cors.js';
 import { meRouter } from './routes/me.js';

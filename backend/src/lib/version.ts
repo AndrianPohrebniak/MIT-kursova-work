@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Works both from src/ (dev) and dist/ (production).
-const backendDir = fileURLToPath(new URL('..', import.meta.url));
+const backendDir = fileURLToPath(new URL('../..', import.meta.url));
 
 function readCommit(): string {
   try {

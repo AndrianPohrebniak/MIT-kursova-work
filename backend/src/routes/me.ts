@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import type { Db } from '../db.js';
+import type { Db } from '../lib/db.js';
 
 export function meRouter(db: Db): Router {
   const router = Router();

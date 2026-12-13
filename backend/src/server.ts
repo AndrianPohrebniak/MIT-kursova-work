@@ -1,6 +1,6 @@
 import { createApp } from './app.js';
 import { config } from './config.js';
-import { openDb } from './db.js';
+import { openDb } from './lib/db.js';
 
 const app = createApp(openDb(config.dbPath), config.allowedOrigin);
 

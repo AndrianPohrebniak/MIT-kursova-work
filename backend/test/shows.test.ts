@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { after, mock, test } from 'node:test';
-import { createApiKey } from '../src/apiKeys.js';
+import { createApiKey } from '../src/lib/apiKeys.js';
 import { createApp } from '../src/app.js';
-import { openDb } from '../src/db.js';
+import { openDb } from '../src/lib/db.js';
 
 const db = openDb(':memory:');
 const key = createApiKey(db, 'test');

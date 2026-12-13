@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { appVersion } from '../version.js';
+import { appVersion } from '../lib/version.js';
 
 // Public endpoints: no API key required.
 export const serviceRouter = Router();

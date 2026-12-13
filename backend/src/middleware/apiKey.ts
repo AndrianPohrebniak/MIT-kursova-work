@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express';
-import { hashKey } from '../apiKeys.js';
 import { ERRORS } from '../constants/error.js';
-import type { Db } from '../db.js';
+import type { Db } from '../lib/db.js';
+import { hashKey } from '../utils/hashKey.js';
 
 export function requireApiKey(db: Db): RequestHandler {
   const findKey = db.prepare<[string], { id: number }>('SELECT id FROM api_keys WHERE key_hash = ?');

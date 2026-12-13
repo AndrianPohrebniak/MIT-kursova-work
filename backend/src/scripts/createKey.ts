@@ -1,7 +1,7 @@
-import { createApiKey } from '../apiKeys.js';
+import { createApiKey } from '../lib/apiKeys.js';
 import { config } from '../config.js';
 import { ERRORS } from '../constants/error.js';
-import { openDb } from '../db.js';
+import { openDb } from '../lib/db.js';
 
 const name = process.argv[2];
 if (!name) {

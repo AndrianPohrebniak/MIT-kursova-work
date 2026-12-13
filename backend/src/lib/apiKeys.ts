@@ -1,7 +1,6 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
+import { hashKey } from '../utils/hashKey.js';
 import type { Db } from './db.js';
-
-export const hashKey = (key: string) => createHash('sha256').update(key).digest('hex');
 
 // The raw key is returned once. Only its hash is stored.
 export function createApiKey(db: Db, name: string): string {

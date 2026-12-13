@@ -1,8 +1,7 @@
 import { Router } from 'express';
 import { ERRORS } from '../constants/error.js';
+import { MAX_QUERY_LENGTH } from '../constants/limits.js';
 import { searchShows } from '../services/tvmaze.js';
-
-const MAX_QUERY_LENGTH = 100;
 
 export const showsRouter = Router();
 
