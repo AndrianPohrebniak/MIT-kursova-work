@@ -7,7 +7,7 @@ import { openDb } from '../src/db.js';
 
 const db = openDb(':memory:');
 const key = createApiKey(db, 'test');
-const server = createApp(db).listen(0, '127.0.0.1');
+const server = createApp(db, 'http://localhost:3000').listen(0, '127.0.0.1');
 await new Promise((resolve) => server.once('listening', resolve));
 const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 
@@ -31,4 +31,15 @@ test('lets a valid key through', async () => {
   // 404, not 401: the key passed, the route does not exist.
   const response = await fetch(`${url}/anything`, { headers: { 'X-API-Key': key } });
   assert.equal(response.status, 404);
+});
+
+test('returns the name of the key owner', async () => {
+  const response = await fetch(`${url}/me`, { headers: { 'X-API-Key': key } });
+  assert.deepEqual(await response.json(), { name: 'test' });
+});
+
+test('preflight works without a key', async () => {
+  const response = await fetch(`${url}/me`, { method: 'OPTIONS' });
+  assert.equal(response.status, 204);
+  assert.match(response.headers.get('access-control-allow-headers') ?? '', /X-API-Key/);
 });

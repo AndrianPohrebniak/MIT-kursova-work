@@ -2,7 +2,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { openDb } from './db.js';
 
-const app = createApp(openDb(config.dbPath));
+const app = createApp(openDb(config.dbPath), config.allowedOrigin);
 
 // Listen on localhost only: the public entry point is Nginx.
 app.listen(config.port, '127.0.0.1', (error) => {
