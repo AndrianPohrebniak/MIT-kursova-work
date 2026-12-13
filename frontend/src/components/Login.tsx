@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { KeyForm } from "@/components/KeyForm";
+import { ShowSearch } from "@/components/ShowSearch";
 import { ERRORS } from "@/constants/error";
 import { ApiError, getMe } from "@/lib/api";
 import { setApiKey, useApiKey } from "@/lib/apiKey";
@@ -55,6 +56,7 @@ export function Login() {
       <button type="button" onClick={() => setApiKey("")} className="mt-4 text-sm underline">
         Вийти
       </button>
+      {current?.name && <ShowSearch apiKey={apiKey} />}
     </section>
   );
 }
