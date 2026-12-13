@@ -1,15 +1,5 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
-
-export type Me = { name: string };
-
-export type Show = {
-  tvmazeId: number;
-  title: string;
-  premiered: string | null;
-  status: string;
-  genres: string[];
-  image: string | null;
-};
+import { API_URL } from "@/constants/api";
+import type { Me, Show } from "@/types/api";
 
 export class ApiError extends Error {
   constructor(public status: number) {

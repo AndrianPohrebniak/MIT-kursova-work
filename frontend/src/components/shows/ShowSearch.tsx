@@ -1,9 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useActionState } from "react";
+import { ShowCard } from "@/components/shows/ShowCard";
+import { Button } from "@/components/ui/Button";
+import { TextInput } from "@/components/ui/TextInput";
+import { MAX_QUERY_LENGTH } from "@/constants/api";
 import { ERRORS } from "@/constants/error";
-import { searchShows, type Show } from "@/lib/api";
+import { searchShows } from "@/lib/api";
+import type { Show } from "@/types/api";
 
 type State = { shows?: Show[]; error?: string };
 
@@ -25,22 +29,17 @@ export function ShowSearch({ apiKey }: { apiKey: string }) {
   return (
     <div className="mt-8">
       <form action={search} className="flex gap-2">
-        <input
+        <TextInput
           name="query"
           type="search"
           required
-          maxLength={100}
+          maxLength={MAX_QUERY_LENGTH}
           aria-label="Назва серіалу"
           placeholder="Назва серіалу"
-          className="flex-1 rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
         />
-        <button
-          type="submit"
-          disabled={isPending}
-          className="rounded bg-zinc-100 px-4 py-2 font-medium text-zinc-900 disabled:opacity-50"
-        >
+        <Button type="submit" disabled={isPending}>
           Знайти
-        </button>
+        </Button>
       </form>
 
       {isPending && <p className="mt-4">Завантаження...</p>}
@@ -49,24 +48,7 @@ export function ShowSearch({ apiKey }: { apiKey: string }) {
 
       <ul className="mt-4 space-y-3">
         {state.shows?.map((show) => (
-          <li key={show.tvmazeId} className="flex gap-3 rounded border border-zinc-800 p-3">
-            {show.image && (
-              <Image
-                src={show.image}
-                alt=""
-                width={60}
-                height={84}
-                unoptimized
-                className="h-21 w-15 rounded object-cover"
-              />
-            )}
-            <div>
-              <h2 className="font-medium">{show.title}</h2>
-              <p className="text-sm text-zinc-400">
-                {[show.premiered?.slice(0, 4), show.genres.join(", ")].filter(Boolean).join(" · ")}
-              </p>
-            </div>
-          </li>
+          <ShowCard key={show.tvmazeId} show={show} />
         ))}
       </ul>
 

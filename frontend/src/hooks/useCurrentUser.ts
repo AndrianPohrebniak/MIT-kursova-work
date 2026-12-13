@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KeyForm } from "@/components/KeyForm";
-import { ShowSearch } from "@/components/ShowSearch";
 import { ERRORS } from "@/constants/error";
+import { setApiKey, useApiKey } from "@/hooks/useApiKey";
 import { ApiError, getMe } from "@/lib/api";
-import { setApiKey, useApiKey } from "@/lib/apiKey";
 
 type Result = { key: string; name?: string; error?: string };
 
-export function Login() {
+// Checks the stored key against the API. A wrong key is removed.
+export function useCurrentUser() {
   const apiKey = useApiKey();
   const [result, setResult] = useState<Result>({ key: "" });
 
@@ -36,27 +35,13 @@ export function Login() {
     };
   }, [apiKey]);
 
-  if (!apiKey) {
-    return (
-      <>
-        <KeyForm />
-        {result.error && <p className="mt-3 text-red-400">{result.error}</p>}
-      </>
-    );
-  }
+  // A result for a previous key is stale, but its error still explains the logout.
+  const isCurrent = result.key === apiKey;
 
-  // A result for a previous key is stale.
-  const current = result.key === apiKey ? result : undefined;
-
-  return (
-    <section>
-      {!current && <p>Завантаження...</p>}
-      {current?.name && <p>Ви увійшли як {current.name}.</p>}
-      {current?.error && <p className="text-red-400">{current.error}</p>}
-      <button type="button" onClick={() => setApiKey("")} className="mt-4 text-sm underline">
-        Вийти
-      </button>
-      {current?.name && <ShowSearch apiKey={apiKey} />}
-    </section>
-  );
+  return {
+    apiKey,
+    name: isCurrent ? result.name : undefined,
+    error: isCurrent || !apiKey ? result.error : undefined,
+    isLoading: Boolean(apiKey) && !isCurrent,
+  };
 }
