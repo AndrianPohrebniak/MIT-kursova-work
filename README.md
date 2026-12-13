@@ -16,6 +16,7 @@ Requires Node.js 22 or newer.
 |---|---|---|---|
 | GET | /health | no | Service is running |
 | GET | /version | no | App version and git commit |
+| GET | /me | yes | Name of the API key owner |
 
 ## API keys
 
@@ -23,3 +24,11 @@ All other endpoints require the `X-API-Key` header. Create a key (only its hash 
 
     cd backend
     npm run key:create -- <name>
+
+## Run the frontend
+
+    cd frontend
+    npm ci
+    npm run dev
+
+Open http://localhost:3000 and enter your API key.
