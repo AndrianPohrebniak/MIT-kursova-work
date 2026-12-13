@@ -17,6 +17,7 @@ Requires Node.js 22 or newer.
 | GET | /health | no | Service is running |
 | GET | /version | no | App version and git commit |
 | GET | /me | yes | Name of the API key owner |
+| GET | /shows/search?q= | yes | Search series in TVMaze |
 
 ## API keys
 

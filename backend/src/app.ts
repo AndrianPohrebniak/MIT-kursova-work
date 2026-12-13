@@ -4,6 +4,7 @@ import type { Db } from './db.js';
 import { requireApiKey } from './middleware/apiKey.js';
 import { cors } from './middleware/cors.js';
 import { meRouter } from './routes/me.js';
+import { showsRouter } from './routes/shows.js';
 import { serviceRouter } from './routes/service.js';
 
 export function createApp(db: Db, allowedOrigin: string) {
@@ -14,6 +15,7 @@ export function createApp(db: Db, allowedOrigin: string) {
   app.use(serviceRouter);
   app.use(requireApiKey(db)); // everything below needs a key
   app.use('/me', meRouter(db));
+  app.use('/shows', showsRouter);
 
   app.use((req, res) => {
     res.status(404).json({ error: ERRORS.NOT_FOUND });
