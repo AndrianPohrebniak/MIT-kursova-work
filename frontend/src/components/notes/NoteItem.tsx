@@ -7,7 +7,7 @@ import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { NoteForm } from "@/components/notes/NoteForm";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import type { Note } from "@/types/api";
+import type { Note } from "@/types/note";
 
 type Props = {
   note: Note;

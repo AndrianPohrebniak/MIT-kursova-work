@@ -3,7 +3,7 @@ import TextField from "@mui/material/TextField";
 import { useState } from "react";
 import { MAX_TAG_LENGTH } from "@/constants/api";
 import type { Tags } from "@/hooks/useTags";
-import type { MyShow } from "@/types/api";
+import type { MyShow } from "@/types/myShow";
 
 export function TagPicker({ show, tags }: { show: MyShow; tags: Tags }) {
   const [isSaving, setIsSaving] = useState(false);

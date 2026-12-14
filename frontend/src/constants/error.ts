@@ -7,4 +7,6 @@ export const ERRORS = {
   SAVE_FAILED: "Не вдалося зберегти зміни",
   NOTES_FAILED: "Не вдалося виконати дію з нотатками",
   TAGS_FAILED: "Не вдалося виконати дію з тегами",
+  PROFILE_FAILED: "Не вдалося зберегти профіль",
+  STATS_FAILED: "Не вдалося завантажити статистику",
 } as const;

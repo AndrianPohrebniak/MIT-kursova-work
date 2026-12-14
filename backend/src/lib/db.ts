@@ -50,6 +50,15 @@ export function openDb(path: string): Db {
       PRIMARY KEY (my_show_id, tag_id)
     );
 
+    CREATE TABLE IF NOT EXISTS profiles (
+      api_key_id INTEGER PRIMARY KEY REFERENCES api_keys(id) ON DELETE CASCADE,
+      name       TEXT NOT NULL,
+      email      TEXT NOT NULL,
+      phone      TEXT NOT NULL,
+      city       TEXT NOT NULL,
+      about      TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS posters (
       tvmaze_id INTEGER PRIMARY KEY,
       url       TEXT NOT NULL

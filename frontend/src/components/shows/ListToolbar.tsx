@@ -8,7 +8,8 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import { SORT_LABELS } from "@/constants/filters";
 import { STATUS_LABELS } from "@/constants/statuses";
-import type { ListFilters, TagWithCount } from "@/types/api";
+import type { ListFilters } from "@/types/myShow";
+import type { TagWithCount } from "@/types/tag";
 
 type Props = {
   filters: ListFilters;

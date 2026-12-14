@@ -9,7 +9,7 @@ import { DEFAULT_FILTERS } from "@/constants/filters";
 import { SHOW_GRID_SX } from "@/constants/layout";
 import { useFilteredShows } from "@/hooks/useFilteredShows";
 import type { Tags } from "@/hooks/useTags";
-import type { MyShow, MyShowChanges } from "@/types/api";
+import type { MyShow, MyShowChanges } from "@/types/myShow";
 
 type Props = {
   apiKey: string;

@@ -16,7 +16,9 @@ Requires Node.js 22 or newer.
 |---|---|---|---|
 | GET | /health | no | Service is running |
 | GET | /version | no | App version and git commit |
-| GET | /me | yes | Name of the API key owner |
+| GET | /me | yes | My profile |
+| PATCH | /me | yes | Update `name`, `email`, `phone`, `city`, `about` |
+| GET | /stats | yes | My watching statistics |
 | GET | /shows/search?q= | yes | Search series in TVMaze |
 | GET | /my-shows?status=&tag=&sort=&order= | yes | My list: filter by status and tag id, sort by `created`, `title`, `rating` |
 | POST | /my-shows | yes | Add a series: `{"tvmazeId": 1, "status": "planned"}` |

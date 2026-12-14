@@ -7,7 +7,7 @@ import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { Poster } from "@/components/ui/Poster";
-import type { Show } from "@/types/api";
+import type { Show } from "@/types/show";
 import { formatShowMeta } from "@/utils/formatShowMeta";
 
 type Props = { show: Show; isAdded: boolean; onAdd: (tvmazeId: number) => Promise<void> };

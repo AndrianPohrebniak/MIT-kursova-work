@@ -5,13 +5,17 @@ import Box from "@mui/material/Box";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import { useState } from "react";
+import { ProfilePage } from "@/components/profile/ProfilePage";
 import { MyShowList } from "@/components/shows/MyShowList";
 import { ShowSearch } from "@/components/shows/ShowSearch";
 import { useMyShows } from "@/hooks/useMyShows";
 import { useTags } from "@/hooks/useTags";
+import type { Me } from "@/types/user";
 
-export function Dashboard({ apiKey }: { apiKey: string }) {
-  const [tab, setTab] = useState<"search" | "mine">("search");
+type Props = { apiKey: string; user: Me; onUserChange: (user: Me) => void };
+
+export function Dashboard({ apiKey, user, onUserChange }: Props) {
+  const [tab, setTab] = useState<"search" | "mine" | "profile">("search");
   const { shows, error, add, update, remove, reload, replace } = useMyShows(apiKey);
   const tags = useTags(apiKey, { reload, replace });
   const addedIds = new Set(shows?.map((show) => show.tvmazeId));
@@ -21,11 +25,16 @@ export function Dashboard({ apiKey }: { apiKey: string }) {
       <Tabs value={tab} onChange={(_event, value) => setTab(value)} sx={{ mb: 3 }}>
         <Tab value="search" label="Пошук" />
         <Tab value="mine" label={shows ? `Мої серіали (${shows.length})` : "Мої серіали"} />
+        <Tab value="profile" label="Профіль" />
       </Tabs>
       {(error || tags.error) && (
         <Alert severity="error" sx={{ mb: 2 }}>
           {error || tags.error}
         </Alert>
+      )}
+      {/* Mounted on demand, so statistics are always fresh. */}
+      {tab === "profile" && (
+        <ProfilePage apiKey={apiKey} user={user} onUserChange={onUserChange} />
       )}
       {/* Both stay mounted, so search results survive a tab switch. */}
       <Box hidden={tab !== "search"}>

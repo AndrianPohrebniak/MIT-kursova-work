@@ -8,7 +8,7 @@ import { type FormEvent, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { MAX_TAG_LENGTH } from "@/constants/api";
 import type { Tags } from "@/hooks/useTags";
-import type { TagWithCount } from "@/types/api";
+import type { TagWithCount } from "@/types/tag";
 
 export function TagRow({ tag, tags }: { tag: TagWithCount; tags: Tags }) {
   const [name, setName] = useState(tag.name);

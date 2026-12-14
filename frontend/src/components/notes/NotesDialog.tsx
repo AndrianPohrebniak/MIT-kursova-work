@@ -12,7 +12,7 @@ import Typography from "@mui/material/Typography";
 import { NoteForm } from "@/components/notes/NoteForm";
 import { NoteItem } from "@/components/notes/NoteItem";
 import { useNotes } from "@/hooks/useNotes";
-import type { MyShow } from "@/types/api";
+import type { MyShow } from "@/types/myShow";
 
 type Props = { apiKey: string; show: MyShow; onClose: () => void };
 

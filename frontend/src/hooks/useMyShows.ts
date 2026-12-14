@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { ERRORS } from "@/constants/error";
-import { addMyShow, ApiError, deleteMyShow, getMyShows, updateMyShow } from "@/lib/api";
-import type { MyShow, MyShowChanges } from "@/types/api";
+import { addMyShow } from "@/lib/api/myShows/create";
+import { ApiError } from "@/lib/api/client";
+import { deleteMyShow } from "@/lib/api/myShows/delete";
+import { getMyShows } from "@/lib/api/myShows/list";
+import { updateMyShow } from "@/lib/api/myShows/update";
+import type { MyShow, MyShowChanges } from "@/types/myShow";
 
 export function useMyShows(apiKey: string) {
   const [shows, setShows] = useState<MyShow[]>();

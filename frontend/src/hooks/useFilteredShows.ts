@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ERRORS } from "@/constants/error";
-import { getMyShows } from "@/lib/api";
-import type { ListFilters, MyShow } from "@/types/api";
+import { getMyShows } from "@/lib/api/myShows/list";
+import type { ListFilters, MyShow } from "@/types/myShow";
 
 // The API does the filtering and sorting. A change in `shows` triggers a new request.
 export function useFilteredShows(apiKey: string, filters: ListFilters, shows?: MyShow[]) {

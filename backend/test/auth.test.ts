@@ -35,7 +35,7 @@ test('lets a valid key through', async () => {
 
 test('returns the name of the key owner', async () => {
   const response = await fetch(`${url}/me`, { headers: { 'X-API-Key': key } });
-  assert.deepEqual(await response.json(), { name: 'test' });
+  assert.equal(((await response.json()) as { name: string }).name, 'test');
 });
 
 test('preflight works without a key', async () => {

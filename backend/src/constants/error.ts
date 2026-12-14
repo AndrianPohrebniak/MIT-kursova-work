@@ -17,4 +17,7 @@ export const ERRORS = {
   INVALID_SORT: 'sort must be created, title or rating; order must be asc or desc',
   INVALID_TAG_NAME: 'name is required, up to 30 characters',
   TAG_EXISTS: 'tag with this name already exists',
+  INVALID_EMAIL: 'email is not valid',
+  INVALID_PHONE: 'phone may contain digits, spaces, +, ( ) and -',
+  NOTHING_TO_UPDATE_PROFILE: 'send at least one profile field',
 } as const;

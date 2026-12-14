@@ -14,8 +14,8 @@ import { ShowCard } from "@/components/shows/ShowCard";
 import { MAX_QUERY_LENGTH } from "@/constants/api";
 import { ERRORS } from "@/constants/error";
 import { SHOW_GRID_SX } from "@/constants/layout";
-import { searchShows } from "@/lib/api";
-import type { Show } from "@/types/api";
+import { searchShows } from "@/lib/api/shows/search";
+import type { Show } from "@/types/show";
 
 type State = { shows?: Show[]; error?: string };
 type Props = { apiKey: string; addedIds: Set<number>; onAdd: (tvmazeId: number) => Promise<void> };

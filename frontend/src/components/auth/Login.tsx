@@ -10,18 +10,18 @@ import { setApiKey } from "@/hooks/useApiKey";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 export function Login() {
-  const { apiKey, name, error, isLoading } = useCurrentUser();
+  const { apiKey, user, setUser, error, isLoading } = useCurrentUser();
 
   if (!apiKey) return <KeyForm error={error} />;
 
   return (
     <>
-      <Header name={name} onLogout={() => setApiKey("")} />
+      <Header name={user?.name} onLogout={() => setApiKey("")} />
       <Container maxWidth="lg" sx={{ py: 3 }}>
         {isLoading && <CircularProgress />}
         {error && <Alert severity="error">{error}</Alert>}
         {/* A new key remounts the dashboard, so no data leaks between users. */}
-        {name && <Dashboard key={apiKey} apiKey={apiKey} />}
+        {user && <Dashboard key={apiKey} apiKey={apiKey} user={user} onUserChange={setUser} />}
       </Container>
     </>
   );

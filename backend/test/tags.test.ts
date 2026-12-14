@@ -4,7 +4,7 @@ import { after, test } from 'node:test';
 import { createApp } from '../src/app.js';
 import { createApiKey } from '../src/lib/apiKeys.js';
 import { openDb } from '../src/lib/db.js';
-import { addMyShow } from '../src/lib/myShows.js';
+import { addMyShow } from '../src/lib/myShows/create.js';
 
 const db = openDb(':memory:');
 const key = createApiKey(db, 'first');

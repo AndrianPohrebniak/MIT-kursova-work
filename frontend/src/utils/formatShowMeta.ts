@@ -1,4 +1,4 @@
-import type { Show } from "@/types/api";
+import type { Show } from "@/types/show";
 
 // "2017 · Drama, Mystery"
 export const formatShowMeta = ({ premiered, genres }: Show) =>

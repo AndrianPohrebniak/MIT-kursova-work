@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { ERRORS } from "@/constants/error";
-import { addNote, deleteNote, getNotes, updateNote } from "@/lib/api";
-import type { Note } from "@/types/api";
+import { addNote } from "@/lib/api/notes/create";
+import { deleteNote } from "@/lib/api/notes/delete";
+import { getNotes } from "@/lib/api/notes/list";
+import { updateNote } from "@/lib/api/notes/update";
+import type { Note } from "@/types/note";
 
 export function useNotes(apiKey: string, myShowId: number) {
   const [notes, setNotes] = useState<Note[]>();

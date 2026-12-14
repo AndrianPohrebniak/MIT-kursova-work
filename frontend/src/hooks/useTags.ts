@@ -2,15 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { ERRORS } from "@/constants/error";
-import {
-  attachTag,
-  createTag,
-  deleteTag,
-  detachTag,
-  getTags,
-  renameTag,
-} from "@/lib/api";
-import type { MyShow, TagWithCount } from "@/types/api";
+import { attachTag } from "@/lib/api/tags/attach";
+import { createTag } from "@/lib/api/tags/create";
+import { deleteTag } from "@/lib/api/tags/delete";
+import { detachTag } from "@/lib/api/tags/detach";
+import { getTags } from "@/lib/api/tags/list";
+import { renameTag } from "@/lib/api/tags/update";
+import type { MyShow } from "@/types/myShow";
+import type { TagWithCount } from "@/types/tag";
 
 type ShowActions = { reload: () => Promise<void>; replace: (show: MyShow) => void };
 

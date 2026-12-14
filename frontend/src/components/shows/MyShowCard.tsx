@@ -16,7 +16,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Poster } from "@/components/ui/Poster";
 import { STATUS_LABELS } from "@/constants/statuses";
 import type { Tags } from "@/hooks/useTags";
-import type { MyShow, MyShowChanges, ShowStatus } from "@/types/api";
+import type { MyShow, MyShowChanges, ShowStatus } from "@/types/myShow";
 
 type Props = {
   apiKey: string;

@@ -1,4 +1,4 @@
-import type { ListFilters } from "@/types/api";
+import type { ListFilters } from "@/types/myShow";
 
 export const DEFAULT_FILTERS: ListFilters = { status: "", tagId: "", sort: "created", order: "desc" };
 
