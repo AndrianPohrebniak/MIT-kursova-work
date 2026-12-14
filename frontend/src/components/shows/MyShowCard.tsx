@@ -1,4 +1,5 @@
 import DeleteIcon from "@mui/icons-material/DeleteOutlined";
+import NotesIcon from "@mui/icons-material/NotesOutlined";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
@@ -9,19 +10,22 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import { NotesDialog } from "@/components/notes/NotesDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Poster } from "@/components/ui/Poster";
 import { STATUS_LABELS } from "@/constants/statuses";
 import type { MyShow, MyShowChanges, ShowStatus } from "@/types/api";
 
 type Props = {
+  apiKey: string;
   show: MyShow;
   onUpdate: (id: number, changes: MyShowChanges) => void;
   onRemove: (id: number) => void;
 };
 
-export function MyShowCard({ show, onUpdate, onRemove }: Props) {
+export function MyShowCard({ apiKey, show, onUpdate, onRemove }: Props) {
   const [isConfirming, setIsConfirming] = useState(false);
+  const [isNotesOpen, setIsNotesOpen] = useState(false);
 
   return (
     <Card sx={{ display: "flex", flexDirection: "column" }}>
@@ -54,11 +58,18 @@ export function MyShowCard({ show, onUpdate, onRemove }: Props) {
           />
         </Stack>
       </CardContent>
-      <CardActions>
+      <CardActions sx={{ justifyContent: "space-between" }}>
+        <Button startIcon={<NotesIcon />} onClick={() => setIsNotesOpen(true)}>
+          Нотатки
+        </Button>
         <Button color="error" startIcon={<DeleteIcon />} onClick={() => setIsConfirming(true)}>
           Видалити
         </Button>
       </CardActions>
+      {/* Mounted only when open, so notes are loaded on demand. */}
+      {isNotesOpen && (
+        <NotesDialog apiKey={apiKey} show={show} onClose={() => setIsNotesOpen(false)} />
+      )}
       <ConfirmDialog
         open={isConfirming}
         title={`Видалити «${show.title}»?`}

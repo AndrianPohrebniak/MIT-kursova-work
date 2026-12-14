@@ -23,6 +23,10 @@ Requires Node.js 22 or newer.
 | GET | /my-shows/:id | yes | One entry of my list |
 | PATCH | /my-shows/:id | yes | Change `status` or `rating` (1-10 or null) |
 | DELETE | /my-shows/:id | yes | Remove from my list |
+| GET | /my-shows/:id/notes | yes | Notes of a series |
+| POST | /my-shows/:id/notes | yes | Add a note: `{"text": "..."}` |
+| PATCH | /notes/:noteId | yes | Edit a note |
+| DELETE | /notes/:noteId | yes | Delete a note |
 
 ## API keys
 

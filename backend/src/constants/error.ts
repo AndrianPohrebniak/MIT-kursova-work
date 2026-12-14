@@ -12,4 +12,5 @@ export const ERRORS = {
   INTERNAL: 'internal error',
   INVALID_RATING: 'rating must be an integer from 1 to 10, or null',
   NOTHING_TO_UPDATE: 'send status or rating',
+  INVALID_NOTE: 'text is required, up to 1000 characters',
 } as const;

@@ -30,6 +30,13 @@ export function openDb(path: string): Db {
       UNIQUE (api_key_id, tvmaze_id)
     );
 
+    CREATE TABLE IF NOT EXISTS notes (
+      id         INTEGER PRIMARY KEY,
+      my_show_id INTEGER NOT NULL REFERENCES my_shows(id) ON DELETE CASCADE,
+      text       TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS posters (
       tvmaze_id INTEGER PRIMARY KEY,
       url       TEXT NOT NULL

@@ -1,5 +1,5 @@
 import { API_URL } from "@/constants/api";
-import type { Me, MyShow, MyShowChanges, Show } from "@/types/api";
+import type { Me, MyShow, MyShowChanges, Note, Show } from "@/types/api";
 
 export class ApiError extends Error {
   constructor(public status: number) {
@@ -33,3 +33,15 @@ export const updateMyShow = (apiKey: string, id: number, changes: MyShowChanges)
 
 export const deleteMyShow = (apiKey: string, id: number) =>
   request<void>(`/my-shows/${id}`, apiKey, "DELETE");
+
+export const getNotes = (apiKey: string, myShowId: number) =>
+  request<Note[]>(`/my-shows/${myShowId}/notes`, apiKey);
+
+export const addNote = (apiKey: string, myShowId: number, text: string) =>
+  request<Note>(`/my-shows/${myShowId}/notes`, apiKey, "POST", { text });
+
+export const updateNote = (apiKey: string, id: number, text: string) =>
+  request<Note>(`/notes/${id}`, apiKey, "PATCH", { text });
+
+export const deleteNote = (apiKey: string, id: number) =>
+  request<void>(`/notes/${id}`, apiKey, "DELETE");

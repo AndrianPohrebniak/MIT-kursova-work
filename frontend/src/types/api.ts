@@ -22,3 +22,5 @@ export type MyShow = {
 };
 
 export type MyShowChanges = { status?: ShowStatus; rating?: number | null };
+
+export type Note = { id: number; text: string; createdAt: string };

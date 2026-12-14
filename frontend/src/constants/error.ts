@@ -5,4 +5,5 @@ export const ERRORS = {
   ADD_FAILED: "Не вдалося додати серіал",
   LIST_FAILED: "Не вдалося завантажити список",
   SAVE_FAILED: "Не вдалося зберегти зміни",
+  NOTES_FAILED: "Не вдалося виконати дію з нотатками",
 } as const;

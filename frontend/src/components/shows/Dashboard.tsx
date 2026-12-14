@@ -30,7 +30,7 @@ export function Dashboard({ apiKey }: { apiKey: string }) {
         <ShowSearch apiKey={apiKey} addedIds={addedIds} onAdd={add} />
       </Box>
       <Box hidden={tab !== "mine"}>
-        <MyShowList shows={shows} onUpdate={update} onRemove={remove} />
+        <MyShowList apiKey={apiKey} shows={shows} onUpdate={update} onRemove={remove} />
       </Box>
     </>
   );

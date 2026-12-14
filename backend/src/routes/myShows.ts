@@ -9,9 +9,11 @@ import {
   savePoster,
   updateMyShow,
 } from '../lib/myShows.js';
+import { addNote, listNotes } from '../lib/notes.js';
 import { getShow } from '../services/tvmaze.js';
 import { isRating } from '../utils/isRating.js';
 import { isShowStatus } from '../utils/isShowStatus.js';
+import { parseNoteText } from '../utils/parseNoteText.js';
 
 export function myShowsRouter(db: Db): Router {
   const router = Router();
@@ -106,6 +108,30 @@ export function myShowsRouter(db: Db): Router {
       return;
     }
     res.sendStatus(204);
+  });
+
+  router.get('/:id/notes', (req, res) => {
+    const myShow = findMyShow(db, res.locals.apiKeyId, Number(req.params.id));
+    if (!myShow) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+    res.json(listNotes(db, myShow.id));
+  });
+
+  router.post('/:id/notes', express.json({ limit: '10kb' }), (req, res) => {
+    const myShow = findMyShow(db, res.locals.apiKeyId, Number(req.params.id));
+    if (!myShow) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+
+    const text = parseNoteText(req.body?.text);
+    if (!text) {
+      res.status(400).json({ error: ERRORS.INVALID_NOTE });
+      return;
+    }
+    res.status(201).json(addNote(db, myShow.id, text));
   });
 
   return router;
