@@ -1,8 +1,16 @@
 import express, { Router } from 'express';
 import { ERRORS } from '../constants/error.js';
 import type { Db } from '../lib/db.js';
-import { addMyShow, listMyShows } from '../lib/myShows.js';
+import {
+  addMyShow,
+  deleteMyShow,
+  findMyShow,
+  listMyShows,
+  savePoster,
+  updateMyShow,
+} from '../lib/myShows.js';
 import { getShow } from '../services/tvmaze.js';
+import { isRating } from '../utils/isRating.js';
 import { isShowStatus } from '../utils/isShowStatus.js';
 
 export function myShowsRouter(db: Db): Router {
@@ -43,12 +51,61 @@ export function myShowsRouter(db: Db): Router {
       return;
     }
 
+    if (show.image) savePoster(db, tvmazeId, show.image);
     const myShow = addMyShow(db, res.locals.apiKeyId, { tvmazeId, title: show.title, status });
     if (!myShow) {
       res.status(409).json({ error: ERRORS.SHOW_ALREADY_ADDED });
       return;
     }
     res.status(201).json(myShow);
+  });
+
+  router.get('/:id', (req, res) => {
+    const myShow = findMyShow(db, res.locals.apiKeyId, Number(req.params.id));
+    if (!myShow) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+    res.json(myShow);
+  });
+
+  router.patch('/:id', express.json({ limit: '10kb' }), (req, res) => {
+    const myShow = findMyShow(db, res.locals.apiKeyId, Number(req.params.id));
+    if (!myShow) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+
+    const { status, rating } = req.body ?? {};
+    if (status === undefined && rating === undefined) {
+      res.status(400).json({ error: ERRORS.NOTHING_TO_UPDATE });
+      return;
+    }
+    if (status !== undefined && !isShowStatus(status)) {
+      res.status(400).json({ error: ERRORS.INVALID_STATUS });
+      return;
+    }
+    if (rating !== undefined && !isRating(rating)) {
+      res.status(400).json({ error: ERRORS.INVALID_RATING });
+      return;
+    }
+
+    res.json(
+      updateMyShow(db, res.locals.apiKeyId, {
+        ...myShow,
+        status: status ?? myShow.status,
+        // null is a valid value: it clears the rating.
+        rating: rating === undefined ? myShow.rating : rating,
+      }),
+    );
+  });
+
+  router.delete('/:id', (req, res) => {
+    if (!deleteMyShow(db, res.locals.apiKeyId, Number(req.params.id))) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+    res.sendStatus(204);
   });
 
   return router;

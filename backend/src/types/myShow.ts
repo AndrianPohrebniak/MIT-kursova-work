@@ -8,5 +8,6 @@ export type MyShow = {
   title: string;
   status: ShowStatus;
   rating: number | null;
+  image: string | null;
   createdAt: string;
 };

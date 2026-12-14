@@ -1,17 +1,26 @@
 "use client";
 
+import SearchIcon from "@mui/icons-material/Search";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import LinearProgress from "@mui/material/LinearProgress";
+import Link from "@mui/material/Link";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { useActionState } from "react";
 import { ShowCard } from "@/components/shows/ShowCard";
-import { Button } from "@/components/ui/Button";
-import { TextInput } from "@/components/ui/TextInput";
 import { MAX_QUERY_LENGTH } from "@/constants/api";
 import { ERRORS } from "@/constants/error";
+import { SHOW_GRID_SX } from "@/constants/layout";
 import { searchShows } from "@/lib/api";
 import type { Show } from "@/types/api";
 
 type State = { shows?: Show[]; error?: string };
+type Props = { apiKey: string; addedIds: Set<number>; onAdd: (tvmazeId: number) => Promise<void> };
 
-export function ShowSearch({ apiKey }: { apiKey: string }) {
+export function ShowSearch({ apiKey, addedIds, onAdd }: Props) {
   const [state, search, isPending] = useActionState(
     async (_previous: State, formData: FormData): Promise<State> => {
       const query = String(formData.get("query") ?? "").trim();
@@ -27,37 +36,42 @@ export function ShowSearch({ apiKey }: { apiKey: string }) {
   );
 
   return (
-    <div className="mt-8">
-      <form action={search} className="flex gap-2">
-        <TextInput
+    <Stack spacing={2}>
+      <Stack component="form" action={search} direction="row" spacing={1}>
+        <TextField
           name="query"
           type="search"
+          label="Назва серіалу"
           required
-          maxLength={MAX_QUERY_LENGTH}
-          aria-label="Назва серіалу"
-          placeholder="Назва серіалу"
+          fullWidth
+          slotProps={{ htmlInput: { maxLength: MAX_QUERY_LENGTH } }}
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" variant="contained" startIcon={<SearchIcon />} disabled={isPending}>
           Знайти
         </Button>
-      </form>
+      </Stack>
 
-      {isPending && <p className="mt-4">Завантаження...</p>}
-      {state.error && <p className="mt-4 text-red-400">{state.error}</p>}
-      {state.shows?.length === 0 && <p className="mt-4">Нічого не знайдено.</p>}
+      {isPending && <LinearProgress />}
+      {state.error && <Alert severity="error">{state.error}</Alert>}
+      {state.shows?.length === 0 && <Alert severity="info">Нічого не знайдено.</Alert>}
 
-      <ul className="mt-4 space-y-3">
+      <Box sx={SHOW_GRID_SX}>
         {state.shows?.map((show) => (
-          <ShowCard key={show.tvmazeId} show={show} />
+          <ShowCard
+            key={show.tvmazeId}
+            show={show}
+            isAdded={addedIds.has(show.tvmazeId)}
+            onAdd={onAdd}
+          />
         ))}
-      </ul>
+      </Box>
 
-      <p className="mt-6 text-xs text-zinc-500">
+      <Typography variant="caption" color="text.secondary">
         Дані:{" "}
-        <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer" className="underline">
+        <Link href="https://www.tvmaze.com" target="_blank" rel="noreferrer">
           TVMaze
-        </a>
-      </p>
-    </div>
+        </Link>
+      </Typography>
+    </Stack>
   );
 }

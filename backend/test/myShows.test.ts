@@ -61,3 +61,29 @@ test('rejects bad input', async () => {
   assert.equal((await add('{broken')).status, 400);
   assert.equal((await add('{"tvmazeId":2}')).status, 404);
 });
+
+const call = (apiKey: string, path: string, method = 'GET', body?: object) =>
+  fetch(`${url}/my-shows/${path}`, {
+    method,
+    headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json' },
+    body: body && JSON.stringify(body),
+  });
+
+test('reads and updates one entry', async () => {
+  assert.equal((await call(key, '1')).status, 200);
+
+  const updated = await call(key, '1', 'PATCH', { status: 'watching', rating: 9 });
+  const show = (await updated.json()) as { status: string; rating: number };
+  assert.deepEqual([show.status, show.rating], ['watching', 9]);
+
+  assert.equal((await call(key, '1', 'PATCH', { rating: 11 })).status, 400);
+  assert.equal((await call(key, '1', 'PATCH', {})).status, 400);
+});
+
+test('hides entries of another key, then deletes', async () => {
+  assert.equal((await call(otherKey, '1')).status, 404);
+  assert.equal((await call(otherKey, '1', 'PATCH', { rating: 1 })).status, 404);
+  assert.equal((await call(otherKey, '1', 'DELETE')).status, 404);
+  assert.equal((await call(key, '1', 'DELETE')).status, 204);
+  assert.equal((await call(key, '1')).status, 404);
+});

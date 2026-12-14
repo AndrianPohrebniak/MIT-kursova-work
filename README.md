@@ -20,6 +20,9 @@ Requires Node.js 22 or newer.
 | GET | /shows/search?q= | yes | Search series in TVMaze |
 | GET | /my-shows?status= | yes | My list, optional status filter |
 | POST | /my-shows | yes | Add a series: `{"tvmazeId": 1, "status": "planned"}` |
+| GET | /my-shows/:id | yes | One entry of my list |
+| PATCH | /my-shows/:id | yes | Change `status` or `rating` (1-10 or null) |
+| DELETE | /my-shows/:id | yes | Remove from my list |
 
 ## API keys
 

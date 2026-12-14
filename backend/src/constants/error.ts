@@ -10,4 +10,6 @@ export const ERRORS = {
   SHOW_ALREADY_ADDED: 'show is already in your list',
   INVALID_BODY: 'invalid request body',
   INTERNAL: 'internal error',
+  INVALID_RATING: 'rating must be an integer from 1 to 10, or null',
+  NOTHING_TO_UPDATE: 'send status or rating',
 } as const;

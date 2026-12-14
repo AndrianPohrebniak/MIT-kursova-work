@@ -29,6 +29,11 @@ export function openDb(path: string): Db {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       UNIQUE (api_key_id, tvmaze_id)
     );
+
+    CREATE TABLE IF NOT EXISTS posters (
+      tvmaze_id INTEGER PRIMARY KEY,
+      url       TEXT NOT NULL
+    );
   `);
   return db;
 }

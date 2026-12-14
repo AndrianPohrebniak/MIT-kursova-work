@@ -8,3 +8,17 @@ export type Show = {
   genres: string[];
   image: string | null;
 };
+
+export type ShowStatus = "planned" | "watching" | "finished" | "dropped";
+
+export type MyShow = {
+  id: number;
+  tvmazeId: number;
+  title: string;
+  status: ShowStatus;
+  rating: number | null;
+  image: string | null;
+  createdAt: string;
+};
+
+export type MyShowChanges = { status?: ShowStatus; rating?: number | null };

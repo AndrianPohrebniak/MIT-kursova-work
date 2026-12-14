@@ -1,31 +1,28 @@
 "use client";
 
+import Alert from "@mui/material/Alert";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
 import { KeyForm } from "@/components/auth/KeyForm";
-import { ShowSearch } from "@/components/shows/ShowSearch";
+import { Header } from "@/components/layout/Header";
+import { Dashboard } from "@/components/shows/Dashboard";
 import { setApiKey } from "@/hooks/useApiKey";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 export function Login() {
   const { apiKey, name, error, isLoading } = useCurrentUser();
 
-  if (!apiKey) {
-    return (
-      <>
-        <KeyForm />
-        {error && <p className="mt-3 text-red-400">{error}</p>}
-      </>
-    );
-  }
+  if (!apiKey) return <KeyForm error={error} />;
 
   return (
-    <section>
-      {isLoading && <p>Завантаження...</p>}
-      {name && <p>Ви увійшли як {name}.</p>}
-      {error && <p className="text-red-400">{error}</p>}
-      <button type="button" onClick={() => setApiKey("")} className="mt-4 text-sm underline">
-        Вийти
-      </button>
-      {name && <ShowSearch apiKey={apiKey} />}
-    </section>
+    <>
+      <Header name={name} onLogout={() => setApiKey("")} />
+      <Container maxWidth="lg" sx={{ py: 3 }}>
+        {isLoading && <CircularProgress />}
+        {error && <Alert severity="error">{error}</Alert>}
+        {/* A new key remounts the dashboard, so no data leaks between users. */}
+        {name && <Dashboard key={apiKey} apiKey={apiKey} />}
+      </Container>
+    </>
   );
 }
