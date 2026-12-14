@@ -18,9 +18,20 @@ export type MyShow = {
   status: ShowStatus;
   rating: number | null;
   image: string | null;
+  tags: Tag[];
   createdAt: string;
 };
 
 export type MyShowChanges = { status?: ShowStatus; rating?: number | null };
 
 export type Note = { id: number; text: string; createdAt: string };
+
+export type Tag = { id: number; name: string };
+export type TagWithCount = Tag & { showCount: number };
+
+export type ListFilters = {
+  status: ShowStatus | "";
+  tagId: number | "";
+  sort: "created" | "title" | "rating";
+  order: "asc" | "desc";
+};

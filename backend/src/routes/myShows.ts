@@ -10,22 +10,24 @@ import {
   updateMyShow,
 } from '../lib/myShows.js';
 import { addNote, listNotes } from '../lib/notes.js';
+import { attachTag, detachTag, findTag } from '../lib/tags.js';
 import { getShow } from '../services/tvmaze.js';
 import { isRating } from '../utils/isRating.js';
 import { isShowStatus } from '../utils/isShowStatus.js';
+import { parseListQuery } from '../utils/parseListQuery.js';
 import { parseNoteText } from '../utils/parseNoteText.js';
 
 export function myShowsRouter(db: Db): Router {
   const router = Router();
 
   router.get('/', (req, res) => {
-    const { status } = req.query;
-    if (status !== undefined && !isShowStatus(status)) {
-      res.status(400).json({ error: ERRORS.INVALID_STATUS });
+    const parsed = parseListQuery(req.query);
+    if ('error' in parsed) {
+      res.status(400).json({ error: parsed.error });
       return;
     }
 
-    res.json(listMyShows(db, res.locals.apiKeyId, status));
+    res.json(listMyShows(db, res.locals.apiKeyId, parsed.filters));
   });
 
   router.post('/', express.json({ limit: '10kb' }), async (req, res) => {
@@ -132,6 +134,27 @@ export function myShowsRouter(db: Db): Router {
       return;
     }
     res.status(201).json(addNote(db, myShow.id, text));
+  });
+
+  router.put('/:id/tags/:tagId', (req, res) => {
+    const myShow = findMyShow(db, res.locals.apiKeyId, Number(req.params.id));
+    const tag = findTag(db, res.locals.apiKeyId, Number(req.params.tagId));
+    if (!myShow || !tag) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+    attachTag(db, myShow.id, tag.id);
+    res.json(findMyShow(db, res.locals.apiKeyId, myShow.id));
+  });
+
+  router.delete('/:id/tags/:tagId', (req, res) => {
+    const myShow = findMyShow(db, res.locals.apiKeyId, Number(req.params.id));
+    if (!myShow) {
+      res.status(404).json({ error: ERRORS.NOT_FOUND });
+      return;
+    }
+    detachTag(db, myShow.id, Number(req.params.tagId));
+    res.json(findMyShow(db, res.locals.apiKeyId, myShow.id));
   });
 
   return router;

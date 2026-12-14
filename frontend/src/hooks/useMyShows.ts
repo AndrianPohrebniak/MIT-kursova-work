@@ -57,5 +57,12 @@ export function useMyShows(apiKey: string) {
     }
   };
 
-  return { shows, error, add, update, remove };
+  // Used after tags change: they are part of every entry.
+  const reload = async () => setShows(await getMyShows(apiKey));
+
+  // Replaces one entry with the version returned by the API.
+  const replace = (updated: MyShow) =>
+    setShows((list) => list?.map((show) => (show.id === updated.id ? updated : show)));
+
+  return { shows, error, add, update, remove, reload, replace };
 }

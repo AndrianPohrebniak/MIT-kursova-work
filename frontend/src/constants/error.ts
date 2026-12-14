@@ -6,4 +6,5 @@ export const ERRORS = {
   LIST_FAILED: "Не вдалося завантажити список",
   SAVE_FAILED: "Не вдалося зберегти зміни",
   NOTES_FAILED: "Не вдалося виконати дію з нотатками",
+  TAGS_FAILED: "Не вдалося виконати дію з тегами",
 } as const;

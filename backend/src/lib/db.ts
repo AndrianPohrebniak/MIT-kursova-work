@@ -37,6 +37,19 @@ export function openDb(path: string): Db {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
 
+    CREATE TABLE IF NOT EXISTS tags (
+      id         INTEGER PRIMARY KEY,
+      api_key_id INTEGER NOT NULL REFERENCES api_keys(id) ON DELETE CASCADE,
+      name       TEXT NOT NULL COLLATE NOCASE,
+      UNIQUE (api_key_id, name)
+    );
+
+    CREATE TABLE IF NOT EXISTS my_show_tags (
+      my_show_id INTEGER NOT NULL REFERENCES my_shows(id) ON DELETE CASCADE,
+      tag_id     INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+      PRIMARY KEY (my_show_id, tag_id)
+    );
+
     CREATE TABLE IF NOT EXISTS posters (
       tvmaze_id INTEGER PRIMARY KEY,
       url       TEXT NOT NULL

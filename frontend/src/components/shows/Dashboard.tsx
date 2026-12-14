@@ -8,10 +8,12 @@ import { useState } from "react";
 import { MyShowList } from "@/components/shows/MyShowList";
 import { ShowSearch } from "@/components/shows/ShowSearch";
 import { useMyShows } from "@/hooks/useMyShows";
+import { useTags } from "@/hooks/useTags";
 
 export function Dashboard({ apiKey }: { apiKey: string }) {
   const [tab, setTab] = useState<"search" | "mine">("search");
-  const { shows, error, add, update, remove } = useMyShows(apiKey);
+  const { shows, error, add, update, remove, reload, replace } = useMyShows(apiKey);
+  const tags = useTags(apiKey, { reload, replace });
   const addedIds = new Set(shows?.map((show) => show.tvmazeId));
 
   return (
@@ -20,9 +22,9 @@ export function Dashboard({ apiKey }: { apiKey: string }) {
         <Tab value="search" label="Пошук" />
         <Tab value="mine" label={shows ? `Мої серіали (${shows.length})` : "Мої серіали"} />
       </Tabs>
-      {error && (
+      {(error || tags.error) && (
         <Alert severity="error" sx={{ mb: 2 }}>
-          {error}
+          {error || tags.error}
         </Alert>
       )}
       {/* Both stay mounted, so search results survive a tab switch. */}
@@ -30,7 +32,13 @@ export function Dashboard({ apiKey }: { apiKey: string }) {
         <ShowSearch apiKey={apiKey} addedIds={addedIds} onAdd={add} />
       </Box>
       <Box hidden={tab !== "mine"}>
-        <MyShowList apiKey={apiKey} shows={shows} onUpdate={update} onRemove={remove} />
+        <MyShowList
+          apiKey={apiKey}
+          shows={shows}
+          tags={tags}
+          onUpdate={update}
+          onRemove={remove}
+        />
       </Box>
     </>
   );

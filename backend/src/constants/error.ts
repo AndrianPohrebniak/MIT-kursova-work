@@ -13,4 +13,8 @@ export const ERRORS = {
   INVALID_RATING: 'rating must be an integer from 1 to 10, or null',
   NOTHING_TO_UPDATE: 'send status or rating',
   INVALID_NOTE: 'text is required, up to 1000 characters',
+  INVALID_TAG: 'tag must be a tag id',
+  INVALID_SORT: 'sort must be created, title or rating; order must be asc or desc',
+  INVALID_TAG_NAME: 'name is required, up to 30 characters',
+  TAG_EXISTS: 'tag with this name already exists',
 } as const;

@@ -18,7 +18,7 @@ Requires Node.js 22 or newer.
 | GET | /version | no | App version and git commit |
 | GET | /me | yes | Name of the API key owner |
 | GET | /shows/search?q= | yes | Search series in TVMaze |
-| GET | /my-shows?status= | yes | My list, optional status filter |
+| GET | /my-shows?status=&tag=&sort=&order= | yes | My list: filter by status and tag id, sort by `created`, `title`, `rating` |
 | POST | /my-shows | yes | Add a series: `{"tvmazeId": 1, "status": "planned"}` |
 | GET | /my-shows/:id | yes | One entry of my list |
 | PATCH | /my-shows/:id | yes | Change `status` or `rating` (1-10 or null) |
@@ -27,6 +27,12 @@ Requires Node.js 22 or newer.
 | POST | /my-shows/:id/notes | yes | Add a note: `{"text": "..."}` |
 | PATCH | /notes/:noteId | yes | Edit a note |
 | DELETE | /notes/:noteId | yes | Delete a note |
+| GET | /tags | yes | My tags with the number of series |
+| POST | /tags | yes | Create a tag: `{"name": "..."}` |
+| PATCH | /tags/:tagId | yes | Rename a tag |
+| DELETE | /tags/:tagId | yes | Delete a tag |
+| PUT | /my-shows/:id/tags/:tagId | yes | Add a tag to a series |
+| DELETE | /my-shows/:id/tags/:tagId | yes | Remove a tag from a series |
 
 ## API keys
 

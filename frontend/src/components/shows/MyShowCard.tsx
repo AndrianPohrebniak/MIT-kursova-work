@@ -11,19 +11,22 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { NotesDialog } from "@/components/notes/NotesDialog";
+import { TagPicker } from "@/components/tags/TagPicker";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Poster } from "@/components/ui/Poster";
 import { STATUS_LABELS } from "@/constants/statuses";
+import type { Tags } from "@/hooks/useTags";
 import type { MyShow, MyShowChanges, ShowStatus } from "@/types/api";
 
 type Props = {
   apiKey: string;
   show: MyShow;
+  tags: Tags;
   onUpdate: (id: number, changes: MyShowChanges) => void;
   onRemove: (id: number) => void;
 };
 
-export function MyShowCard({ apiKey, show, onUpdate, onRemove }: Props) {
+export function MyShowCard({ apiKey, show, tags, onUpdate, onRemove }: Props) {
   const [isConfirming, setIsConfirming] = useState(false);
   const [isNotesOpen, setIsNotesOpen] = useState(false);
 
@@ -56,6 +59,7 @@ export function MyShowCard({ apiKey, show, onUpdate, onRemove }: Props) {
             value={show.rating}
             onChange={(_event, rating) => onUpdate(show.id, { rating })}
           />
+          <TagPicker show={show} tags={tags} />
         </Stack>
       </CardContent>
       <CardActions sx={{ justifyContent: "space-between" }}>
