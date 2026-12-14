@@ -2,6 +2,7 @@ import AddIcon from "@mui/icons-material/Add";
 import CheckIcon from "@mui/icons-material/Check";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
+import CardActionArea from "@mui/material/CardActionArea";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
@@ -10,9 +11,14 @@ import { Poster } from "@/components/ui/Poster";
 import type { Show } from "@/types/show";
 import { formatShowMeta } from "@/utils/formatShowMeta";
 
-type Props = { show: Show; isAdded: boolean; onAdd: (tvmazeId: number) => Promise<void> };
+type Props = {
+  show: Show;
+  isAdded: boolean;
+  onAdd: (tvmazeId: number) => Promise<void>;
+  onOpen: (tvmazeId: number) => void;
+};
 
-export function ShowCard({ show, isAdded, onAdd }: Props) {
+export function ShowCard({ show, isAdded, onAdd, onOpen }: Props) {
   const [isAdding, setIsAdding] = useState(false);
 
   const add = async () => {
@@ -23,7 +29,9 @@ export function ShowCard({ show, isAdded, onAdd }: Props) {
 
   return (
     <Card sx={{ display: "flex", flexDirection: "column" }}>
-      <Poster src={show.image} title={show.title} />
+      <CardActionArea aria-label={`Деталі: ${show.title}`} onClick={() => onOpen(show.tvmazeId)}>
+        <Poster src={show.image} title={show.title} />
+      </CardActionArea>
       <CardContent sx={{ flexGrow: 1 }}>
         <Typography component="h2" sx={{ fontWeight: 600 }}>
           {show.title}

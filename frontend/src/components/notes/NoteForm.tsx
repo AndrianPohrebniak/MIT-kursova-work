@@ -8,11 +8,12 @@ type Props = {
   initialText?: string;
   autoFocus?: boolean;
   submitLabel: string;
+  label?: string;
   onSubmit: (text: string) => Promise<boolean>;
   onCancel?: () => void;
 };
 
-export function NoteForm({ initialText = "", autoFocus, submitLabel, onSubmit, onCancel }: Props) {
+export function NoteForm({ initialText = "", autoFocus, submitLabel, label = "Нотатка", onSubmit, onCancel }: Props) {
   const [text, setText] = useState(initialText);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -26,7 +27,7 @@ export function NoteForm({ initialText = "", autoFocus, submitLabel, onSubmit, o
   return (
     <Stack component="form" onSubmit={submit} spacing={1}>
       <TextField
-        label="Нотатка"
+        label={label}
         multiline
         minRows={2}
         fullWidth

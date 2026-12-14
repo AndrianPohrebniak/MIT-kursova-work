@@ -9,4 +9,6 @@ export const ERRORS = {
   TAGS_FAILED: "Не вдалося виконати дію з тегами",
   PROFILE_FAILED: "Не вдалося зберегти профіль",
   STATS_FAILED: "Не вдалося завантажити статистику",
+  DETAILS_FAILED: "Не вдалося завантажити серіал",
+  COMMENTS_FAILED: "Не вдалося виконати дію з коментарями",
 } as const;

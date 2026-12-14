@@ -17,9 +17,10 @@ type Props = {
   tags: Tags;
   onUpdate: (id: number, changes: MyShowChanges) => void;
   onRemove: (id: number) => void;
+  onOpen: (tvmazeId: number) => void;
 };
 
-export function MyShowList({ apiKey, shows, tags, onUpdate, onRemove }: Props) {
+export function MyShowList({ apiKey, shows, tags, onUpdate, onRemove, onOpen }: Props) {
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   // A deleted tag must not stay selected.
   if (filters.tagId && !tags.list.some((tag) => tag.id === filters.tagId)) {
@@ -54,6 +55,7 @@ export function MyShowList({ apiKey, shows, tags, onUpdate, onRemove }: Props) {
             tags={tags}
             onUpdate={onUpdate}
             onRemove={onRemove}
+            onOpen={onOpen}
           />
         ))}
       </Box>

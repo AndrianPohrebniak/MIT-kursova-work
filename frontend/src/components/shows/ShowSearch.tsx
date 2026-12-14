@@ -18,9 +18,14 @@ import { searchShows } from "@/lib/api/shows/search";
 import type { Show } from "@/types/show";
 
 type State = { shows?: Show[]; error?: string };
-type Props = { apiKey: string; addedIds: Set<number>; onAdd: (tvmazeId: number) => Promise<void> };
+type Props = {
+  apiKey: string;
+  addedIds: Set<number>;
+  onAdd: (tvmazeId: number) => Promise<void>;
+  onOpen: (tvmazeId: number) => void;
+};
 
-export function ShowSearch({ apiKey, addedIds, onAdd }: Props) {
+export function ShowSearch({ apiKey, addedIds, onAdd, onOpen }: Props) {
   const [state, search, isPending] = useActionState(
     async (_previous: State, formData: FormData): Promise<State> => {
       const query = String(formData.get("query") ?? "").trim();
@@ -62,6 +67,7 @@ export function ShowSearch({ apiKey, addedIds, onAdd }: Props) {
             show={show}
             isAdded={addedIds.has(show.tvmazeId)}
             onAdd={onAdd}
+            onOpen={onOpen}
           />
         ))}
       </Box>

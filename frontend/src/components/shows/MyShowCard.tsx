@@ -2,6 +2,7 @@ import DeleteIcon from "@mui/icons-material/DeleteOutlined";
 import NotesIcon from "@mui/icons-material/NotesOutlined";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
+import CardActionArea from "@mui/material/CardActionArea";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import MenuItem from "@mui/material/MenuItem";
@@ -24,15 +25,18 @@ type Props = {
   tags: Tags;
   onUpdate: (id: number, changes: MyShowChanges) => void;
   onRemove: (id: number) => void;
+  onOpen: (tvmazeId: number) => void;
 };
 
-export function MyShowCard({ apiKey, show, tags, onUpdate, onRemove }: Props) {
+export function MyShowCard({ apiKey, show, tags, onUpdate, onRemove, onOpen }: Props) {
   const [isConfirming, setIsConfirming] = useState(false);
   const [isNotesOpen, setIsNotesOpen] = useState(false);
 
   return (
     <Card sx={{ display: "flex", flexDirection: "column" }}>
-      <Poster src={show.image} title={show.title} />
+      <CardActionArea aria-label={`Деталі: ${show.title}`} onClick={() => onOpen(show.tvmazeId)}>
+        <Poster src={show.image} title={show.title} />
+      </CardActionArea>
       <CardContent sx={{ flexGrow: 1 }}>
         <Stack spacing={1.5}>
           <Typography component="h2" sx={{ fontWeight: 600 }}>

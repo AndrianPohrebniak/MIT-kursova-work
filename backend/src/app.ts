@@ -4,6 +4,7 @@ import type { Db } from './lib/db.js';
 import { requireApiKey } from './middleware/apiKey.js';
 import { cors } from './middleware/cors.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { commentsRouter } from './routes/comments/index.js';
 import { meRouter } from './routes/me/index.js';
 import { myShowsRouter } from './routes/myShows/index.js';
 import { notesRouter } from './routes/notes/index.js';
@@ -20,7 +21,8 @@ export function createApp(db: Db, allowedOrigin: string) {
   app.use(serviceRouter);
   app.use(requireApiKey(db)); // everything below needs a key
   app.use('/me', meRouter(db));
-  app.use('/shows', showsRouter);
+  app.use('/shows', showsRouter(db));
+  app.use('/comments', commentsRouter(db));
   app.use('/my-shows', myShowsRouter(db));
   app.use('/notes', notesRouter(db));
   app.use('/tags', tagsRouter(db));

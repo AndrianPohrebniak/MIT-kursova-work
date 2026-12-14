@@ -59,6 +59,14 @@ export function openDb(path: string): Db {
       about      TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS comments (
+      id         INTEGER PRIMARY KEY,
+      tvmaze_id  INTEGER NOT NULL,
+      api_key_id INTEGER NOT NULL REFERENCES api_keys(id) ON DELETE CASCADE,
+      text       TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS posters (
       tvmaze_id INTEGER PRIMARY KEY,
       url       TEXT NOT NULL

@@ -20,6 +20,10 @@ Requires Node.js 22 or newer.
 | PATCH | /me | yes | Update `name`, `email`, `phone`, `city`, `about` |
 | GET | /stats | yes | My watching statistics |
 | GET | /shows/search?q= | yes | Search series in TVMaze |
+| GET | /shows/:id | yes | Full info: summary, cast, ratings |
+| GET | /shows/:id/comments | yes | Comments of all users |
+| POST | /shows/:id/comments | yes | Add a comment: `{"text": "..."}` |
+| DELETE | /comments/:commentId | yes | Delete my comment |
 | GET | /my-shows?status=&tag=&sort=&order= | yes | My list: filter by status and tag id, sort by `created`, `title`, `rating` |
 | POST | /my-shows | yes | Add a series: `{"tvmazeId": 1, "status": "planned"}` |
 | GET | /my-shows/:id | yes | One entry of my list |

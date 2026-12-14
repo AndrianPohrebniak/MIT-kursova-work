@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import { useState } from "react";
+import { ShowDialog } from "@/components/details/ShowDialog";
 import { ProfilePage } from "@/components/profile/ProfilePage";
 import { MyShowList } from "@/components/shows/MyShowList";
 import { ShowSearch } from "@/components/shows/ShowSearch";
@@ -18,6 +19,7 @@ export function Dashboard({ apiKey, user, onUserChange }: Props) {
   const [tab, setTab] = useState<"search" | "mine" | "profile">("search");
   const { shows, error, add, update, remove, reload, replace } = useMyShows(apiKey);
   const tags = useTags(apiKey, { reload, replace });
+  const [openedId, setOpenedId] = useState<number>();
   const addedIds = new Set(shows?.map((show) => show.tvmazeId));
 
   return (
@@ -38,7 +40,7 @@ export function Dashboard({ apiKey, user, onUserChange }: Props) {
       )}
       {/* Both stay mounted, so search results survive a tab switch. */}
       <Box hidden={tab !== "search"}>
-        <ShowSearch apiKey={apiKey} addedIds={addedIds} onAdd={add} />
+        <ShowSearch apiKey={apiKey} addedIds={addedIds} onAdd={add} onOpen={setOpenedId} />
       </Box>
       <Box hidden={tab !== "mine"}>
         <MyShowList
@@ -47,8 +49,12 @@ export function Dashboard({ apiKey, user, onUserChange }: Props) {
           tags={tags}
           onUpdate={update}
           onRemove={remove}
+          onOpen={setOpenedId}
         />
       </Box>
+      {openedId && (
+        <ShowDialog apiKey={apiKey} tvmazeId={openedId} onClose={() => setOpenedId(undefined)} />
+      )}
     </>
   );
 }
