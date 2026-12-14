@@ -3,7 +3,9 @@ import { ERRORS } from './constants/error.js';
 import type { Db } from './lib/db.js';
 import { requireApiKey } from './middleware/apiKey.js';
 import { cors } from './middleware/cors.js';
+import { errorHandler } from './middleware/errorHandler.js';
 import { meRouter } from './routes/me.js';
+import { myShowsRouter } from './routes/myShows.js';
 import { showsRouter } from './routes/shows.js';
 import { serviceRouter } from './routes/service.js';
 
@@ -16,10 +18,13 @@ export function createApp(db: Db, allowedOrigin: string) {
   app.use(requireApiKey(db)); // everything below needs a key
   app.use('/me', meRouter(db));
   app.use('/shows', showsRouter);
+  app.use('/my-shows', myShowsRouter(db));
 
   app.use((req, res) => {
     res.status(404).json({ error: ERRORS.NOT_FOUND });
   });
+
+  app.use(errorHandler);
 
   return app;
 }

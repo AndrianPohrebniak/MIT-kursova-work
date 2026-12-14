@@ -10,3 +10,14 @@ export async function searchShows(query: string): Promise<Show[]> {
   const results = (await response.json()) as { show: TvmazeShow }[];
   return results.map(({ show }) => toShow(show));
 }
+
+// Returns undefined when TVMaze has no show with this id.
+export async function getShow(id: number): Promise<Show | undefined> {
+  const response = await fetch(`${TVMAZE_URL}/shows/${id}`, {
+    signal: AbortSignal.timeout(TVMAZE_TIMEOUT_MS),
+  });
+  if (response.status === 404) return undefined;
+  if (!response.ok) throw new Error(`TVMaze responded with ${response.status}`);
+
+  return toShow((await response.json()) as TvmazeShow);
+}

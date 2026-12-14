@@ -18,6 +18,8 @@ Requires Node.js 22 or newer.
 | GET | /version | no | App version and git commit |
 | GET | /me | yes | Name of the API key owner |
 | GET | /shows/search?q= | yes | Search series in TVMaze |
+| GET | /my-shows?status= | yes | My list, optional status filter |
+| POST | /my-shows | yes | Add a series: `{"tvmazeId": 1, "status": "planned"}` |
 
 ## API keys
 
