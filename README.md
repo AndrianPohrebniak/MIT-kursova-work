@@ -19,6 +19,7 @@ Swagger UI: `http://localhost:4000/docs` (spec: `/openapi.json`). Both are publi
 | GET | /health | no | Service is running |
 | GET | /version | no | App version and git commit |
 | GET | /about | no | Author, group, university and project info |
+| GET | /admin/logs | admin key | Request log, filters: `limit`, `key`, `status`, `method` |
 | GET | /me | yes | My profile |
 | PATCH | /me | yes | Update `name`, `email`, `phone`, `city`, `about` |
 | GET | /stats | yes | My watching statistics |
@@ -62,6 +63,7 @@ Open http://localhost:3000 and enter your API key.
 
 - Each API key may send 100 requests per minute (`RATE_LIMIT_PER_MINUTE`). Over the limit: `429` with a `Retry-After` header. Service endpoints are not limited.
 - Every request is logged to stdout: time, key id and name, method, URL, status, duration. The key itself is never logged.
+- The same rows are stored in the `request_logs` table (the newest 10 000). `GET /admin/logs` shows them. It needs the header `X-Admin-Key` with the value of `ADMIN_KEY` from `.env`. API keys do not work there. Without `ADMIN_KEY` the endpoint answers 404.
 
 ## Docker and deploy
 

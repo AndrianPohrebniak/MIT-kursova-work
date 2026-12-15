@@ -21,4 +21,6 @@ export const ERRORS = {
   INVALID_PHONE: 'phone may contain digits, spaces, +, ( ) and -',
   NOTHING_TO_UPDATE_PROFILE: 'send at least one profile field',
   TOO_MANY_REQUESTS: 'too many requests, try again later',
+  INVALID_ADMIN_KEY: 'invalid or missing admin key',
+  INVALID_LOG_QUERY: 'limit must be 1-500, status 100-599, method GET, POST, PUT, PATCH or DELETE',
 } as const;

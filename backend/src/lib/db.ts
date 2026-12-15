@@ -67,6 +67,17 @@ export function openDb(path: string): Db {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
 
+    CREATE TABLE IF NOT EXISTS request_logs (
+      id          INTEGER PRIMARY KEY,
+      created_at  TEXT NOT NULL,
+      api_key_id  INTEGER,
+      key_name    TEXT,
+      method      TEXT NOT NULL,
+      path        TEXT NOT NULL,
+      status      INTEGER NOT NULL,
+      duration_ms INTEGER NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS posters (
       tvmaze_id INTEGER PRIMARY KEY,
       url       TEXT NOT NULL

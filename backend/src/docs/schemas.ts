@@ -80,5 +80,18 @@ export const schemas = {
     type: 'object',
     properties: { id: integer, author: string, text: string, createdAt: string, isMine: { type: 'boolean' } },
   },
+  RequestLog: {
+    type: 'object',
+    properties: {
+      id: integer,
+      createdAt: string,
+      apiKeyId: nullable('integer'),
+      keyName: nullable('string'),
+      method: string,
+      path: string,
+      status: integer,
+      durationMs: integer,
+    },
+  },
   Version: { type: 'object', properties: { version: string, commit: string } },
 };

@@ -9,7 +9,7 @@ export function cors(allowedOrigin: string): RequestHandler {
 
     // Preflight requests carry no API key.
     res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE');
-    res.set('Access-Control-Allow-Headers', 'Content-Type, X-API-Key');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, X-API-Key, X-Admin-Key');
     res.sendStatus(204);
   };
 }

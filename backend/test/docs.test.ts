@@ -26,5 +26,5 @@ test('serves the docs page and the spec without a key', async () => {
 
 test('documents every endpoint', () => {
   const operations = Object.values(openApi.paths).flatMap((path) => Object.keys(path));
-  assert.equal(operations.length, 26); // 23 with a key, plus /health, /version and /about
+  assert.equal(operations.length, 27); // 23 with a key, 3 public, 1 with the admin key
 });

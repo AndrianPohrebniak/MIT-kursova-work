@@ -13,6 +13,12 @@ services:
         required: false
     volumes:
       - series-data:/data
+    # Docker keeps logs in a file. Without a limit the file grows forever.
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
     # Only Nginx on the same machine can reach the API.
     ports:
       - '127.0.0.1:4000:4000'
