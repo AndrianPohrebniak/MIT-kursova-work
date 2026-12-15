@@ -46,6 +46,40 @@ It ends with the answer of `/version`. Change `SERVER` or `SSH_KEY` in the envir
 
 After this build, run a plain `npm run build` again, so local `out/` points to `localhost:4000`.
 
+## CI/CD (GitHub Actions)
+
+- `.github/workflows/ci.yml` runs on every push and pull request: backend types, tests and build,
+  frontend lint, types and build.
+- `.github/workflows/deploy.yml` is started by hand: GitHub -> Actions -> Deploy -> Run workflow.
+  It runs the CI checks first. Then it builds the API image on the GitHub runner, sends it to the
+  server over SSH, restarts the API, builds the frontend and copies it to `/var/www/html`.
+  At the end it waits until `GET /version` shows the new commit.
+
+Set up once:
+
+1. A separate SSH key only for deploys (on your machine, no passphrase):
+
+       ssh-keygen -t ed25519 -f ~/.ssh/series-deploy -N "" -C github-deploy
+
+2. Allow it on the server:
+
+       ssh -i ~/.ssh/pohrebniak-oci ubuntu@92.5.125.35 "cat >> ~/.ssh/authorized_keys" < ~/.ssh/series-deploy.pub
+
+3. The server host key, so the runner can check it is talking to the right server:
+
+       ssh-keyscan -t ed25519 92.5.125.35
+
+4. GitHub -> repository -> Settings -> Secrets and variables -> Actions -> New repository secret:
+
+   | Secret | Value |
+   |---|---|
+   | `DEPLOY_SSH_KEY` | the whole content of `~/.ssh/series-deploy` (the private file) |
+   | `DEPLOY_KNOWN_HOSTS` | the line printed by `ssh-keyscan` |
+   | `DEPLOY_USER` | `ubuntu` |
+   | `DEPLOY_HOST` | `92.5.125.35` |
+
+To stop automatic deploys, delete the key line `github-deploy` from `~/.ssh/authorized_keys` on the server.
+
 ## Logs, database, rollback
 
 - Request log: `ssh ... "cd ~/series-api && sudo docker compose logs -f api"`
