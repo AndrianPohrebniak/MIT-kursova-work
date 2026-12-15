@@ -62,3 +62,7 @@ Open http://localhost:3000 and enter your API key.
 
 - Each API key may send 100 requests per minute (`RATE_LIMIT_PER_MINUTE`). Over the limit: `429` with a `Retry-After` header. Service endpoints are not limited.
 - Every request is logged to stdout: time, key id and name, method, URL, status, duration. The key itself is never logged.
+
+## Docker and deploy
+
+The backend has a `Dockerfile` and `docker-compose.yml`. Server steps are in [deploy/README.md](deploy/README.md).

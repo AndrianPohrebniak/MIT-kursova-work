@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
+    restart: unless-stopped
+    # Settings (ALLOWED_ORIGIN, OMDB_API_KEY, RATE_LIMIT_PER_MINUTE) come from backend/.env.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - series-data:/data
+    # Only Nginx on the same machine can reach the API.
+    ports:
+      - '127.0.0.1:4000:4000'
+
+volumes:
+  series-data:

@@ -23,4 +23,5 @@ const { version } = JSON.parse(readFileSync(`${backendDir}package.json`, 'utf8')
 };
 
 // Read once at startup, so it matches the running code.
-export const appVersion = { version, commit: readCommit() };
+// Inside Docker there is no git, so the commit hash is passed in GIT_COMMIT.
+export const appVersion = { version, commit: process.env.GIT_COMMIT || readCommit() };
