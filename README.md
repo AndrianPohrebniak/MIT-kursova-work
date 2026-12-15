@@ -23,6 +23,7 @@ Swagger UI: `http://localhost:4000/docs` (spec: `/openapi.json`). Both are publi
 | GET | /me | yes | My profile |
 | PATCH | /me | yes | Update `name`, `email`, `phone`, `city`, `about` |
 | GET | /stats | yes | My watching statistics |
+| GET | /shows/popular | yes | Popular series (fixed list, cached for an hour) |
 | GET | /shows/search?q= | yes | Search series in TVMaze |
 | GET | /shows/:id | yes | Full info: summary, cast, ratings |
 | GET | /shows/:id/comments | yes | Comments of all users |

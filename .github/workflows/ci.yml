@@ -1,9 +1,11 @@
 # Runs on every push and pull request: types, tests, lint and build.
-# The deploy workflow calls this one first, so a broken commit is never deployed.
+# Pushes to main are checked by the deploy workflow, which calls this one first,
+# so a broken commit is never deployed (and main is not checked twice).
 name: CI
 
 on:
   push:
+    branches-ignore: [main]
   pull_request:
   workflow_call:
 

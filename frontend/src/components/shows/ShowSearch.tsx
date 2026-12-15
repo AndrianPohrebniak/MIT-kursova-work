@@ -10,6 +10,7 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useActionState } from "react";
+import { usePopularShows } from "@/hooks/usePopularShows";
 import { ShowCard } from "@/components/shows/ShowCard";
 import { MAX_QUERY_LENGTH } from "@/constants/api";
 import { ERRORS } from "@/constants/error";
@@ -40,6 +41,10 @@ export function ShowSearch({ apiKey, addedIds, onAdd, onOpen }: Props) {
     {},
   );
 
+  const popular = usePopularShows(apiKey);
+  const isSearched = state.shows !== undefined;
+  const shows = state.shows ?? popular.shows;
+
   return (
     <Stack spacing={2}>
       <Stack component="form" action={search} direction="row" spacing={1}>
@@ -58,10 +63,13 @@ export function ShowSearch({ apiKey, addedIds, onAdd, onOpen }: Props) {
 
       {isPending && <LinearProgress />}
       {state.error && <Alert severity="error">{state.error}</Alert>}
+      {!isSearched && popular.error && <Alert severity="warning">{popular.error}</Alert>}
+      {!isSearched && !popular.shows && !popular.error && <LinearProgress />}
+      {!isSearched && popular.shows && <Typography variant="h6">Популярні серіали</Typography>}
       {state.shows?.length === 0 && <Alert severity="info">Нічого не знайдено.</Alert>}
 
       <Box sx={SHOW_GRID_SX}>
-        {state.shows?.map((show) => (
+        {shows?.map((show) => (
           <ShowCard
             key={show.tvmazeId}
             show={show}

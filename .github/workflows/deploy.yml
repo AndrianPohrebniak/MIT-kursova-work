@@ -1,9 +1,11 @@
-# Manual deploy: Actions tab -> Deploy -> Run workflow.
+# Deploys on every push to main, or by hand: Actions tab -> Deploy -> Run workflow.
 # Runs the CI checks first. Then builds the API image on the GitHub runner (the server has
 # only 1 GB of RAM), sends it over SSH and publishes the frontend to /var/www/html.
 name: Deploy
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

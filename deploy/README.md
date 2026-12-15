@@ -48,10 +48,10 @@ After this build, run a plain `npm run build` again, so local `out/` points to `
 
 ## CI/CD (GitHub Actions)
 
-- `.github/workflows/ci.yml` runs on every push and pull request: backend types, tests and build,
-  frontend lint, types and build.
-- `.github/workflows/deploy.yml` is started by hand: GitHub -> Actions -> Deploy -> Run workflow.
-  It runs the CI checks first. Then it builds the API image on the GitHub runner, sends it to the
+- `.github/workflows/ci.yml` runs on pull requests and on pushes to other branches: backend types,
+  tests and build, frontend lint, types and build.
+- `.github/workflows/deploy.yml` runs on every push to `main` (and by hand: GitHub -> Actions ->
+  Deploy -> Run workflow). It runs the same CI checks first, and stops if they fail. Then it builds the API image on the GitHub runner, sends it to the
   server over SSH, restarts the API, builds the frontend and copies it to `/var/www/html`.
   At the end it waits until `GET /version` shows the new commit.
 

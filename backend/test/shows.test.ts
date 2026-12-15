@@ -47,3 +47,21 @@ test('returns 502 when TVMaze fails', async () => {
   tvmazeResponse = () => new Response(null, { status: 500 });
   assert.equal((await search('?q=dark')).status, 502);
 });
+
+// The failing case goes first: a complete list is cached for an hour.
+test('popular: returns 502 when TVMaze fails for every show', async () => {
+  tvmazeResponse = () => new Response(null, { status: 500 });
+  const response = await fetch(`${url}/shows/popular`, { headers: { 'X-API-Key': key } });
+  assert.equal(response.status, 502);
+});
+
+test('popular: returns the fixed list', async () => {
+  const show = { id: 1, name: 'Dark', premiered: '2017-12-01', status: 'Ended', genres: ['Drama'], image: null };
+  tvmazeResponse = () => Response.json(show);
+
+  const response = await fetch(`${url}/shows/popular`, { headers: { 'X-API-Key': key } });
+  assert.equal(response.status, 200);
+  const shows = (await response.json()) as { title: string }[];
+  assert.equal(shows.length, 20);
+  assert.equal(shows[0]?.title, 'Dark');
+});

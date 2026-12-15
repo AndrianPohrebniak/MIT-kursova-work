@@ -11,6 +11,13 @@ export const showsPaths = {
       errors: ['400', '502'],
     }),
   },
+  '/shows/popular': {
+    get: operation('Popular series (a fixed list, cached for an hour)', {
+      tag: 'Shows',
+      ok: { status: '200', description: 'Popular series', schema: array('Show') },
+      errors: ['502'],
+    }),
+  },
   '/shows/{id}': {
     get: operation('Full info: summary, cast, TVMaze and IMDb ratings', {
       tag: 'Shows',
