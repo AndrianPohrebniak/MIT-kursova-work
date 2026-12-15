@@ -12,10 +12,13 @@ Requires Node.js 22 or newer.
 
 ## Endpoints
 
+Swagger UI: `http://localhost:4000/docs` (spec: `/openapi.json`). Both are public. Press **Authorize** and paste your API key.
+
 | Method | Path | Key | Description |
 |---|---|---|---|
 | GET | /health | no | Service is running |
 | GET | /version | no | App version and git commit |
+| GET | /about | no | Author, group, university and project info |
 | GET | /me | yes | My profile |
 | PATCH | /me | yes | Update `name`, `email`, `phone`, `city`, `about` |
 | GET | /stats | yes | My watching statistics |

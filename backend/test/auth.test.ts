@@ -19,6 +19,9 @@ after(() => {
 test('service endpoints are public', async () => {
   assert.equal((await fetch(`${url}/health`)).status, 200);
   assert.equal((await fetch(`${url}/version`)).status, 200);
+
+  const about = (await (await fetch(`${url}/about`)).json()) as { author: { fullName: string } };
+  assert.equal(about.author.fullName, 'Погребняк Андріан');
 });
 
 test('rejects a missing or wrong key', async () => {
