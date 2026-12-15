@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import { useState } from "react";
+import { AboutPage } from "@/components/about/AboutPage";
 import { ShowDialog } from "@/components/details/ShowDialog";
 import { ProfilePage } from "@/components/profile/ProfilePage";
 import { MyShowList } from "@/components/shows/MyShowList";
@@ -16,7 +17,7 @@ import type { Me } from "@/types/user";
 type Props = { apiKey: string; user: Me; onUserChange: (user: Me) => void };
 
 export function Dashboard({ apiKey, user, onUserChange }: Props) {
-  const [tab, setTab] = useState<"search" | "mine" | "profile">("search");
+  const [tab, setTab] = useState<"search" | "mine" | "profile" | "about">("search");
   const { shows, error, add, update, remove, reload, replace } = useMyShows(apiKey);
   const tags = useTags(apiKey, { reload, replace });
   const [openedId, setOpenedId] = useState<number>();
@@ -28,6 +29,7 @@ export function Dashboard({ apiKey, user, onUserChange }: Props) {
         <Tab value="search" label="Пошук" />
         <Tab value="mine" label={shows ? `Мої серіали (${shows.length})` : "Мої серіали"} />
         <Tab value="profile" label="Профіль" />
+        <Tab value="about" label="Про автора" />
       </Tabs>
       {(error || tags.error) && (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -38,6 +40,7 @@ export function Dashboard({ apiKey, user, onUserChange }: Props) {
       {tab === "profile" && (
         <ProfilePage apiKey={apiKey} user={user} onUserChange={onUserChange} />
       )}
+      {tab === "about" && <AboutPage apiKey={apiKey} />}
       {/* Both stay mounted, so search results survive a tab switch. */}
       <Box hidden={tab !== "search"}>
         <ShowSearch apiKey={apiKey} addedIds={addedIds} onAdd={add} onOpen={setOpenedId} />

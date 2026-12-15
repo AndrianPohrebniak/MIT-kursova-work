@@ -12,4 +12,5 @@ export const ERRORS = {
   DETAILS_FAILED: "Не вдалося завантажити серіал",
   COMMENTS_FAILED: "Не вдалося виконати дію з коментарями",
   RATE_LIMITED: "Забагато запитів. Спробуй за хвилину.",
+  ABOUT_FAILED: "Не вдалося завантажити інформацію про автора",
 } as const;
