@@ -20,4 +20,5 @@ export const ERRORS = {
   INVALID_EMAIL: 'email is not valid',
   INVALID_PHONE: 'phone may contain digits, spaces, +, ( ) and -',
   NOTHING_TO_UPDATE_PROFILE: 'send at least one profile field',
+  TOO_MANY_REQUESTS: 'too many requests, try again later',
 } as const;

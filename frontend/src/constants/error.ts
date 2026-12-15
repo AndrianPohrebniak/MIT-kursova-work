@@ -11,4 +11,5 @@ export const ERRORS = {
   STATS_FAILED: "Не вдалося завантажити статистику",
   DETAILS_FAILED: "Не вдалося завантажити серіал",
   COMMENTS_FAILED: "Не вдалося виконати дію з коментарями",
+  RATE_LIMITED: "Забагато запитів. Спробуй за хвилину.",
 } as const;

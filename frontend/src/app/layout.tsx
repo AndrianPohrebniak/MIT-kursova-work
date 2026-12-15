@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { RateLimitNotice } from "@/components/layout/RateLimitNotice";
 import { ThemeRegistry } from "@/components/providers/ThemeRegistry";
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="uk">
       <body>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <ThemeRegistry>
+          {children}
+          <RateLimitNotice />
+        </ThemeRegistry>
       </body>
     </html>
   );

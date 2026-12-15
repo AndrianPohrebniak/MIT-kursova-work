@@ -1,4 +1,5 @@
 import { API_URL } from "@/constants/api";
+import { RATE_LIMITED_EVENT } from "@/constants/events";
 
 export class ApiError extends Error {
   constructor(
@@ -21,6 +22,7 @@ export async function request<T>(
     body: body && JSON.stringify(body),
   });
   if (!response.ok) {
+    if (response.status === 429) window.dispatchEvent(new Event(RATE_LIMITED_EVENT));
     const failure = await response.json().catch(() => undefined);
     throw new ApiError(response.status, failure?.error);
   }

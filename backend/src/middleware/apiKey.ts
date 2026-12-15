@@ -4,7 +4,7 @@ import type { Db } from '../lib/db.js';
 import { hashKey } from '../utils/hashKey.js';
 
 export function requireApiKey(db: Db): RequestHandler {
-  const findKey = db.prepare<[string], { id: number }>('SELECT id FROM api_keys WHERE key_hash = ?');
+  const findKey = db.prepare<[string], { id: number; name: string }>('SELECT id, name FROM api_keys WHERE key_hash = ?');
 
   return (req, res, next) => {
     const key = req.get('X-API-Key');
@@ -15,6 +15,7 @@ export function requireApiKey(db: Db): RequestHandler {
       return;
     }
     res.locals.apiKeyId = row.id;
+    res.locals.apiKeyName = row.name;
     next();
   };
 }

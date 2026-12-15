@@ -24,12 +24,11 @@ export function useCurrentUser() {
       })
       .catch((error: unknown) => {
         if (ignore) return;
-        const isUnauthorized = error instanceof ApiError && error.status === 401;
-        setResult({
-          key: apiKey,
-          error: isUnauthorized ? ERRORS.INVALID_API_KEY : ERRORS.API_UNAVAILABLE,
-        });
-        if (isUnauthorized) setApiKey("");
+        const status = error instanceof ApiError ? error.status : undefined;
+        let message: string = status === 429 ? ERRORS.RATE_LIMITED : ERRORS.API_UNAVAILABLE;
+        if (status === 401) message = ERRORS.INVALID_API_KEY;
+        setResult({ key: apiKey, error: message });
+        if (status === 401) setApiKey("");
       });
 
     return () => {
